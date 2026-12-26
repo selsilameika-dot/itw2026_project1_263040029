@@ -24,4 +24,13 @@ img {
   height: auto;
 }
 
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
+section {
+  padding: 56px 0;
+  border-bottom: 1px solid #dddddd;
+}
