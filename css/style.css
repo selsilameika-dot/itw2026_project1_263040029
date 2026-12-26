@@ -16,8 +16,12 @@ body {
 }
 
 a {
-  color: #2563eb;
+  color:pink;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 
