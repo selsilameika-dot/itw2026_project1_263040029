@@ -13,7 +13,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
   color: #4a2a35;
-  background-color: #fff7fa;
+  background-color: #fdf5f9;
 }
 
 a {
@@ -32,7 +32,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background-color: #fcd5e5;
+  background-color: #fccfe1;
   border-bottom: 1px solid #e1d4f7;
 }
 
@@ -101,21 +101,21 @@ p {
 }
 
 .home p {
-  color: #555555;
+  color: #911e0a;
 }
 
 .home a {
   display: inline-block;
   margin: 0 4px 24px;
   padding: 10px 24px;
-  background-color: #2563eb;
+  background-color: #7a1f3d;
   color: #ffffff;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 30px;
 }
 
 .home a:hover {
-  background-color: #fa0079;
+  background-color: #5e1730;
 }
 
 .home img {
@@ -125,4 +125,67 @@ p {
   border-radius: 50%;
   border: 4px solid #fc81c1;
   margin: 0 auto;
+}
+
+.home .pill-tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  background-color: lightblue;
+  color: #7a1f3d;
+  border-radius: 20px;
+}
+
+.home .hero-text {
+  margin-top: 24px;
+}
+
+.about {
+  background-color: #fff7fa;
+}
+
+.about h2 {
+  background-color: #e1d4f7;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.about p {
+  max-width: 760px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background-color: #fff9dd;
+  border: 2px solid #fcd5e5;
+  border-left: 6px solid #7a1f3d;
+  border-radius: 14px;
+}
+
+.skills h2 {
+  padding: 8px 14px;
+  background-color: #cfe5fb;
+  border-left: 6px solid #7a1f3d;
+  border-radius: 6px;
+}
+
+.skills h3 {
+  padding: 8px 14px;
+  background-color: #cfe5fb;
+  border-left: 6px solid #7a1f3d;
+  border-radius: 6px;
+}
+
+.skills h3 + p {
+  padding: 4px 14px 0;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #7a1f3d;
+  background-color: #fcd5e5;
+}
+
+footer p {
+  margin: 0;
 }
