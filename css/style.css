@@ -71,6 +71,22 @@ section {
   border-bottom: 2px dashed #e1d4f7;
 }
 
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--warna-krem);
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
 h1 {
   font-size: 40px;
   margin-bottom: 12px;
@@ -284,3 +300,69 @@ footer p {
     font-size: 30px;
   }
 }
+
+ /* Tampilkan tombol hamburger di HP/Tablet */
+  .navbar {
+    border-radius: 20px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .menu {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.3s ease,
+      padding-top 0.3s ease;
+  }
+
+  /* Saat checkbox dicentang, menu terbuka */
+  .toggle-menu:checked ~ .menu {
+    max-height: 300px;
+    opacity: 1;
+    padding-top: 14px;
+    margin-top: 10px;
+    border-top: 1px solid var(--garis-tipis);
+  }
+
+  /* Ubah garis hamburger menjadi silang (X) */
+  .toggle-menu:checked ~ .hamburger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .toggle-menu:checked ~ .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .toggle-menu:checked ~ .hamburger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero-img {
+    height: 240px;
+  }
+
+  footer {
+    border-radius: 16px;
+    padding: 30px;
+    margin: top;
+  }
+
+  footer p {
+  margin-bottom: 10px;
+  }
+
+  footer a {
+  text-decoration: none;
+  font-weight: bold;
+  }
+
+  footer a:hover {
+  text-decoration: underline;
+  }

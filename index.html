@@ -10,7 +10,12 @@
 
   <header>
     <h1>Selsila Meika Herlan</h1>
-    <nav>
+  
+    <!-- Hamburger menu (tanpa JavaScript): kotak centang + label -->
+     <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button" aria-label="Buka atau tutup menu"><span></span></label>
+
+      <nav>
       <ul>
         <li><a href="#Home">Home</a></li>
         <li><a href="#about">About</a></li>
@@ -18,25 +23,37 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-    </nav>
+      </nav>
   </header>
 
   <main>
-  <!--section home-->
-  <section id="home" class="home">
+    <!--section home-->
+    <section id="home" class="home">
+     <div class="home-text">
+        <span class="pill-tag">Teknik Informatika · Universitas Pasundan</span>
+        <h2 class="hero-title">Halo, saya <span>Selsila</span> Meika Herlan</h2>
+        <p>Selamat Datang di Portofolio Saya, Ini adalah halaman portofolio pribadi saya sebagai mahasiswa Teknik Informatika yang sedang mendalami pengembangan web, perancangan basis data, dan teknologi AI.</p>
+        <p class="home-buttons">
+          <a href="#projects">Lihat Proyek</a>
+          <a href="#contact">Hubungi Saya</a>
+        </p>
+      </div>
     </div>
-        <div class="home-photo">
-          <img src="img/profile.jpg" alt="Foto profil Selsila Meika Herlan">
+    <div class="home-image">
+      <img src="img/selsila.jpg" alt="Foto Selsila Meika Herlan">
     </div>
-    <div class="home-text">
-      <span class="pill-tag">Teknik Informatika · Universitas Pasundan</span>
-      <p>Selamat Datang di Portofolio Saya, Ini adalah halaman portofolio pribadi saya sebagai mahasiswa Teknik Informatika yang sedang mendalami pengembangan web, perancangan basis data, dan teknologi AI.</p>
   </section>
 
   <!--section about-->
   <section id="about" class="about">
     <h2>About Me</h2>
-    <p>Hello! saya Selsila Meika Herlan, mahasiswa semester 1 yang sedang memulai perjalan di dunia teknologi. Saya tertarik pada data science, terutama bagaimana data bisa diolah menjadi informasi yang bermanfaat untuk mengambil keputusan.Tujuan saya adalah membangun fondasi yang kuat dan terus belajar, mulai dari dasar pemrograman dan statistika hingga analisis data, agar kelak saya dapat berkontribusi dalam proyek-proyek yang menantang dan berdampak positif bagi masyarakat.</p>
+    <div class="about-image">
+      <img src="img/profile.jpg" alt="Foto Profil Selsila Meika Herlan">
+    </div>
+    <div class="about-text">
+      <p>Hello! saya Selsila Meika Herlan, mahasiswa semester 1 yang sedang memulai perjalan di dunia teknologi. Saya tertarik pada data science, terutama bagaimana data bisa diolah menjadi informasi yang bermanfaat untuk mengambil keputusan.<p>
+       </p>Tujuan saya adalah membangun fondasi yang kuat dan terus belajar, mulai dari dasar pemrograman dan statistika hingga analisis data, agar kelak saya dapat berkontribusi dalam proyek-proyek yang menantang dan berdampak positif bagi masyarakat.</p>
+    </div>
   </section>
 
   <!--section skills-->
@@ -51,6 +68,7 @@
       <h3>CSS Dasar</h3>
       <p> Memahami pengaturan warna, jarak, jenis huruf, dan tata letak elemen
         agar tampilan halaman menjadi lebih rapi dan mudah dibaca.</p>
+
       <h3>Basis Data ERD</h3>
        <p>Mampu merancang Entity Relationship Diagram (ERD), meliputi penentuan entitas,
         atribut, dan kunci utama, serta penghubungan antartabel melalui relasi yang sesuai.</p>
@@ -63,37 +81,26 @@
    <p class="section-intro">Beberapa tugas praktikum dan latihan yang telah saya kerjakan:</p>
    <ul class="card-grid">
     <li class="mini-card tilt-left">
-      <span class="badge-pill">ITW · Web</span>
-      <h3>Website Portofolio Sederhana</h3>
-      <p>Membuat halaman web profil pribadi menggunakan HTML dan CSS dasar sebagai bagian dari tugas mata kuliah Internet dan Teknologi Web.</p>
-      </div>
-        <div class="projects-photo">
-          <img src="img/projects1.jpg" alt="Foto projects1.jpg">
-      </div>
-       <p><a href="https://github.com/selsilameika-dot/itw2026_263040029/tree/main/wpubelajar/07-studi-kasus-1" target="_blank">Lihat di GitHub</a></p>
+      <span class="badge-pill">ITW · Box Model</span>
+      <h3>Latihan Kartu Produk Sepatu</h3>
+      <p>Latihan penerapan box model CSS berupa kartu produk sepatu yang memuat gambar, harga, pilihan ukuran, dan tombol pembelian.</p>
+       <p><a href="https://selsilameika-dot.github.io/itw2026_263040029/wpubelajar/11-box-model/latihan-sneakers-card.html" target="_blank">Lihat Website</a></p>
     </li>
 
 
     <li class="mini-card tilt-right">
-      <span class="badge-pill">Perancangan Basis Data</span>
-      <h3>Perancangan Model Basis Data (ERD)</h3>
-      <p>Membuat rancangan konsep dan pemodelan struktur tabel basis data untuk studi kasus tugas perkuliahan.</p>
-      </div>
-        <div class="projects-photo">
-          <img src="img/projects2.jpg" alt="Foto projects2.jpg">
-      </div>
-       <p><a href="https://github.com/selsilameika-dot/itw2026_263040029/tree/main/wpubelajar/12-studi-kasus-2" target="_blank">Lihat di GitHub</a></p>
+      <span class="badge-pill">TW · Studi Kasus</span>
+      <h3>Halaman Profil Artis</h3>
+      <p>Studi kasus halaman profil dengan foto bulat, label genre, deskripsi, dan kartu statistik, dibuat menggunakan HTML dan CSS.</p>
+       <p><a href="https://selsilameika-dot.github.io/itw2026_263040029/wpubelajar/12-studi-kasus-2" target="_blank">Lihat Website</a></p>
     </li>
 
     <li class="mini-card tilt-right">
-      <span class="badge-pill">Praktikum Basis Data</span>
-      <h3>Pengolahan Data dengan SQL</h3>
-      <p>Latihan penggunaan bahasa SQL untuk mengelola dan menampilkan data pada basis data sebagai bagian dari tugas perkuliahan.</p>
-      </div>
-        <div class="projects-photo">
-          <img src="img/projects3.jpg" alt="Foto projects3.jpg">
-      </div>
-       <p><a href="https://github.com/selsilameika-dot/itw2026_263040029/blob/main/wpubelajar/13-css-basic-layouting/latihan-streamer-page.html" target="_blank">Lihat di GitHub</a></p>
+      <span class="badge-pill">ITW · CSS Layouting</span>
+      <h3>Halaman Kreator Game</h3>
+      <p>Latihan layouting CSS berupa halaman profil kreator game yang memuat bilah navigasi,
+            kartu perkenalan, dan tampilan siaran langsung.</p>
+       <p><a href="https://selsilameika-dot.github.io/itw2026_263040029/wpubelajar/13-css-basic-layouting/latihan-streamer-page.html" target="_blank">Lihat Website</a></p>
     </li>
     </ul>
   </section>
@@ -101,7 +108,23 @@
   <!--section contact-->
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p>Jika Anda ingin menghubungi saya, silakan gunakan salah satu metode:</p>
+    <p>Silakan kirim pesan melalui formulir di bawah ini atau hubungi saya melalui media sosial berikut.</p>
+
+    <form class="contact-form" action="mailto:selsilameika@gmail.com" method="post" enctype="text/plain">
+      <h3>Kirim Pesan</h3>
+
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" autocomplete="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" rows="4" required></textarea>
+
+      <button type="submit">Kirim</button>
+    </form>
+
     <ul>
       <li>Email: <a href="mailto:selsilameika@gmail.com">selsilameika@gmail.com</a></li>
       <li>TikTok: <a href="https://www.tiktok.com/@selsilamei" target="_blank">selsilamei</a></li>
@@ -111,7 +134,8 @@
 
    <footer class="site-footer">
     <p>&copy; 2026 Selsila Meika Herlan. Hak cipta dilindungi.</p>
+    <p class="credit">Foto: dokumentasi pribadi.</p>
    </footer>
-
+   
 </body>
 </html>
