@@ -35,6 +35,23 @@ img {
   height: auto;
 }
 
+p { 
+  margin-bottom: 12px;
+ }
+
+h2 {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 32px;
+  line-height: 1.3;
+  color: var(--burgundy);
+}
+
+h3 { 
+  margin-bottom: 6px;
+   font-size: 19px; color: var(--burgundy); }
+
+/* ===== Header dan menu ===== */
 header {
   position: sticky;
   top: 12px;
@@ -106,109 +123,112 @@ main {
   background-color: #eef6ff; box-shadow: 10px 10px 0 var(--biru); 
 }
 
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
+/* Garis pink di bawah judul section */
+section h2 {
+  padding-bottom: 4px;
+  border-bottom: 8px solid var(--pink-tua);
 }
 
-.hamburger span {
-  width: 24px;
-  height: 2px;
-  background-color: var(--warna-krem);
-  transition:
-    transform 0.3s ease,
-    opacity 0.3s ease;
+.section-intro .skills  p, .contact  p { margin: 12px 0 28px; }
+
+/* Kartu kecil memakai gaya yang sama */
+.about-text p .skill-card .mini-card, .contact-form {
+  background-color: var(--putih);
+  border: 2px solid var(--burgundy);
+  border-radius: 24px;
+  transition: 0.25s;
 }
 
-h1 {
-  font-size: 40px;
-  margin-bottom: 12px;
-  color: #7a1f3d;
+.about-text p:hover .skill-card:hover .mini-card:hover {
+  transform: translate(-4px -4px);
 }
 
-h2 {
-  display: inline-block;
-  font-size: 28px;
-  margin-bottom: 16px;
-  color: #7a1f3d;
-  background-color: #fff2b3;
-  border-radius: 8px;
-}
-
-h3 {
-  font-size: 18px;
-  margin: 16px 0 4px;
-  color: #7a1f3d;
-}
-
-p {
-  margin-bottom: 12px;
-}
-
+/* ===== Home ===== */
 .home {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 72px 0 56px;
 }
 
-.home p {
-  color: #911e0a;
+.home-text p {
+ margin-bottom: 24px; 
+ color: #911e0a; ;
 }
 
-.home a {
+.pill-tag {
   display: inline-block;
-  margin: 0 4px 24px;
-  padding: 10px 24px;
-  background-color: #7a1f3d;
-  color: #ffffff;
+  margin-bottom: 16px;
+  padding: 4px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--burgundy);
+  background-color: var(--biru);
+  border-radius: 999px;
+}
+
+.hero-title {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 52px;
+  line-height: 1.15;
+}
+
+.hero-title span {
+   color: #b03a63; 
+}
+
+.home-text .home-buttons {
+   display: flex; flex-wrap: wrap; gap: 12px; margin: 0; 
+}
+
+.home-buttons a {
+  padding: 12px 28px;
+  font-weight: bold;
+  color: var(--putih);
   text-decoration: none;
-  border-radius: 30px;
+  background-color: var(--burgundy);
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--pink-tua);
+  transition: 0.2s;
 }
 
-.home a:hover {
-  background-color: #5e1730;
+.home-buttons a:nth-child(2) { 
+  color: var(--burgundy); background-color: var(--putih); 
+}
+.home-buttons a:hover { 
+  transform: translate(-2px, -2px); 
 }
 
-.home img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid #fc81c1;
-  margin: 0 auto;
+/* Foto Home: horizontal, bingkai bertumpuk */
+.home-photo { 
+  justify-self: center; width: 100%; 
+}
+.home-photo img .about-photo img { display: block;
+width: 100%; 
+border-radius: 8px; 
+}
+.home-photo img {
+border: 4px solid var(--putih); box-shadow: 10px 10px 0 var(--pink-tua), 20px 20px 0 var(--ungu); 
 }
 
-.home .pill-tag {
-  display: inline-block;
-  margin-bottom: 16px;
-  padding: 4px 12px;
-  background-color: lightblue;
-  color: #7a1f3d;
-  border-radius: 20px;
+/* Animasi: bagian Home muncul perlahan saat halaman dibuka */
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(20px); }
 }
 
-.home .hero-text {
-  margin-top: 24px;
+.home-text, .home-photo { animation: muncul 0.8s; 
 }
 
-.about {
-  background-color: #fff7fa;
-}
-
-.about h2 {
-  background-color: #e1d4f7;
-  padding: 4px 12px;
-  border-radius: 8px;
-}
-
-.about p {
-  max-width: 760px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  background-color: #fff9dd;
-  border: 2px solid #fcd5e5;
-  border-left: 6px solid #7a1f3d;
-  border-radius: 14px;
+/* ===== About: foto vertikal di kiri, teks di kanan ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
 }
 
 .skills h2 {
