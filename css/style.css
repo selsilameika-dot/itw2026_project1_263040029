@@ -92,12 +92,11 @@ nav a:hover {
   background-color: var(--kuning); 
 }
 
-nav input[type="checkbox"] {
-  display: none;
+/* Kotak centang dan tombol hamburger hanya dipakai di layar kecil */
+.menu-toggle  { 
+  display: none; 
 }
 
-/* Kotak centang dan tombol hamburger hanya dipakai di layar kecil */
-.menu-toggle 
 .menu-button { 
   display: none; 
 }
@@ -143,7 +142,9 @@ section:not(.home) h2 {
   border-bottom: 8px solid var(--pink-tua);
 }
 
-.section-intro .skills  p .contact  p { 
+.section-intro 
+.skills  p 
+.contact  p { 
   margin: 12px 0 28px; 
 }
 
@@ -158,7 +159,9 @@ section:not(.home) h2 {
   transition: 0.25s;
 }
 
-.about-text p:hover .skill-card:hover .mini-card:hover {
+.about-text p:hover 
+.skill-card:hover 
+.mini-card:hover {
   transform: translate(-4px -4px);
 }
 
@@ -271,7 +274,7 @@ section:not(.home) h2 {
   animation-delay: 0.35s; 
 }
 
-.home-photo {
+.home-image {
   animation: muncul 0.8s ease 0.2s both;
 }
 
@@ -301,29 +304,27 @@ section:not(.home) h2 {
 }
 
 .about-text { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 16px; 
+  width: 100%; 
+  min-width: 0;
 }
 
 .about-text p { 
-  margin: 0; 
-  padding: 20px;  
-  background-color: var(--putih);
+  width: 100%;
+  padding: 20px;
+  max-width: 100%;  
+  background-color: var(--biru);
   border-radius: 16px;
   box-shadow: 6px 6px 0 var(--putih);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-.about-text p:nth-child(2) { 
-  box-shadow: 6px 6px 0 var(--ungu); 
-}
 
 /* ===== Skills ===== */
 .skills-grid {
   display: grid; 
   grid-template-columns: repeat(3, 1fr); 
   gap: 24px; 
+  list-style: none;
 }
 
 .skills-card { 
@@ -336,21 +337,46 @@ section:not(.home) h2 {
   transition: all 0.3s ease;
   cursor: pointer;
 }
+
 .skills-card:nth-child(1) { 
   border-top: 22px solid var(--biru); 
 }
+
 .skills-card:nth-child(2) { 
   border-top: 22px solid var(--kuning); 
 }
+
 .skills-card:nth-child(3) { 
   border-top: 22px solid var(--ungu); 
 }
+
 .skills-card h3 {
   margin-bottom: 12px;
 }
+
 .skills-card p { 
   margin: 0; 
   font-size: 15px; 
+}
+
+.skills-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 25px var(--ungu);
+  background-color: #fff0f6;
+}
+
+.skills-card:active {
+  transform: scale(0.97);
+}
+
+.skills-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 25px var(--burgundy);
+  background-color: #fff0f6;
+}
+
+.skills-card:active {
+  transform: scale(0.97);
 }
 
 /* ===== Projects ===== */
@@ -386,12 +412,15 @@ section:not(.home) h2 {
 .mini-card:active {
   transform: scale(0.97);
 }
+
 .mini-card:nth-child(2) { 
   box-shadow: 8px 8px 0 var(--ungu); 
 }
+
 .mini-card:nth-child(3) { 
   box-shadow: 8px 8px 0 var(--biru); 
 }
+
 .mini-card p { 
   font-size: 15px; 
 }
@@ -455,6 +484,7 @@ section:not(.home) h2 {
   flex-wrap: wrap;
   margin-top: 40px;
   padding: 0;
+  list-style: none;
 }
 
 .contact-socials li {
@@ -470,19 +500,22 @@ section:not(.home) h2 {
   border: 2px solid var(--burgundy);
   border-radius: 50px;
   box-shadow: 4px 5px 0 var(--burgundy);
-  transition: 0.3s ease;
 }
 
-.contact-socials li:nth-child(1) {
+.contact-socials li:nth-child(1) a {
   background-color: var(--pink);
 }
 
-.contact-socials li:nth-child(2) {
+.contact-socials li:nth-child(2) a {
   background-color: var(--kuning);
 }
 
-.contact-socials li:nth-child(3) {
+.contact-socials li:nth-child(3) a {
   background-color: var(--biru);
+}
+
+.contact-socials a:hover {
+  transform: translateY(-3px);
 }
 
 .contact-form input,
@@ -521,241 +554,166 @@ section:not(.home) h2 {
   box-shadow: 6px 6px 0 var(--pink-tua);
 }
 
+/* ===== Footer ===== */
 footer {
-  padding: 20px;
+  margin: 24px 16px;
   text-align: center;
-  font-size: 14px;
-  color: #7a1f3d;
-  background-color: #fcd5e5;
+  display: flex;
+  border-radius: 24px;
+  border: 2px solid var(--burgundy);
+  box-shadow: 6px 6px 0 var(--pink);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--pink);
 }
 
 footer p {
+  font-size: 14px;
+  line-height: 1.6;
   margin: 0;
+  text-align: center;
 }
-
-/* ===== Tampilan HP ===== */
-@media (max-width: 600px) {
-  html {
-    scroll-padding-top: 105px;
-  } 
-
-  header {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  h1 {
-    font-size: 30px;
-  }
-}
-
-  .hero-img {
-    height: 240px;
-  }
-
-  footer {
-    border-radius: 16px;
-    padding: 30px;
-    margin: top;
-  }
-
-  footer p {
-  margin-bottom: 10px;
-  }
-
-  footer a {
-  text-decoration: none;
-  font-weight: bold;
-  }
-
-  footer a:hover {
-  text-decoration: underline;
-  }
 
 /* ===== Layar lebar: header dan footer dipusatkan ===== */
 @media (min-width: 1032px) {
-  header,
-  footer {
-    width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
+  header, 
+  footer { 
+    width: 1000px; 
+    margin-left: auto; 
+    margin-right: auto; 
   }
 }
 
 /* ===== Tablet: kartu jadi 2 kolom ===== */
 @media (max-width: 900px) {
-  section.home {
-    gap: 24px;
+  .home {
+    gap: 24px; 
   }
-
-  .hero-title {
-    font-size: 42px;
+  .hero-title { 
+    font-size: 42px; 
   }
-
-  .skill-grid,
-  .card-grid {
-    grid-template-columns: 1fr 1fr;
+  .skills-grid, 
+  .card-grid { 
+    grid-template-columns: 1fr 1fr; 
   }
 }
 
 /* ===== Tablet kecil dan HP: menu hamburger, tata letak 1 kolom ===== */
 @media (max-width: 768px) {
-  header {
-    padding: 6px 8px 6px 20px;
+  header { 
+    padding: 6px 8px 6px 20px; 
+  }
+  header h1 { 
+    font-size: 19px; 
   }
 
-  header h1 {
-    font-size: 19px;
-  }
-
-  /* Tombol tiga garis (dibuat dari span dan dua pseudo-element) */
+  /* Tombol menu: simbol ☰, berubah jadi ✕ saat kotak centang aktif */
   .menu-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     width: 44px;
-    height: 44px;
+    font-size: 30px;
+    line-height: 44px;
+    text-align: center;
+    color: var(--burgundy);
     cursor: pointer;
   }
 
-  .menu-button span,
-  .menu-button span::before,
-  .menu-button span::after {
-    display: block;
-    width: 24px;
-    height: 3px;
-    background-color: var(--burgundy);
-    border-radius: 2px;
-    transition: transform 0.3s, background-color 0.3s, top 0.3s;
+  .menu-button::before { 
+    content: "☰"; 
+  }
+  .menu-toggle:checked + .menu-button::before { 
+    content: "✕"; 
   }
 
-  .menu-button span {
-    position: relative;
-  }
-
-  .menu-button span::before,
-  .menu-button span::after {
-    content: "";
-    position: absolute;
-    left: 0;
-  }
-
-  .menu-button span::before {
-    top: -8px;
-  }
-
-  .menu-button span::after {
-    top: 8px;
-  }
-
-  /* Saat menu terbuka (kotak centang aktif), tiga garis berubah menjadi X */
-  .menu-toggle:checked + .menu-button span {
-    background-color: transparent;
-  }
-
-  .menu-toggle:checked + .menu-button span::before {
-    top: 0;
-    transform: rotate(45deg);
-  }
-
-  .menu-toggle:checked + .menu-button span::after {
-    top: 0;
-    transform: rotate(-45deg);
-  }
-
-  /* Daftar menu tersembunyi, lalu turun dari bawah header saat kotak centang aktif */
+  /* Daftar menu tersembunyi, tampil di bawah header saat kotak centang aktif */
   nav {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    max-height: 0;
     margin-top: 12px;
-    overflow: hidden;
-    visibility: hidden;
     background-color: var(--putih);
-    border-radius: 24px;
-    transition: max-height 0.35s, visibility 0s linear 0.35s;
-  }
-
-  .menu-toggle:checked ~ nav {
-    max-height: 360px;
-    visibility: visible;
     border: 2px solid var(--burgundy);
+    border-radius: 24px;
     box-shadow: 6px 6px 0 var(--pink);
-    transition: max-height 0.35s, visibility 0s;
   }
 
-  nav ul {
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 12px 12px;
+  .menu-toggle:checked ~ nav { 
+    display: block; 
   }
-
-  nav a {
-    padding: 12px 16px;
+  nav ul { 
+    flex-direction: column; 
+    gap: 0; padding: 8px 12px 12px; 
+  }
+  nav a { 
+    padding: 12px 16px; 
   }
 
   /* Home menjadi satu kolom: foto di atas */
-  section.home {
-    grid-template-columns: 1fr;
-    padding-top: 48px;
+  .home { 
+    grid-template-columns: 1fr; 
+    padding-top: 48px; text-align: center; 
+  }
+  .home-image { 
+    order: -1; 
+    max-width: 480px; 
+    padding-right: 20px; 
+  }
+  .home-text 
+  .home-buttons { 
+    justify-content: center; 
   }
 
-  .home-photo {
-    order: -1;
-    max-width: 480px;
-    padding-right: 20px;
+  .about-grid { 
+    grid-template-columns: 100%; 
   }
-
-  .home-text {
-    text-align: center;
-  }
-
-  .home-text .home-buttons {
-    justify-content: center;
-  }
-
-  .about-grid {
-    grid-template-columns: 100%;
-  }
-
-  .about-photo {
-    width: 300px;
-    max-width: 100%;
+  .about-img { 
+    width: 300px; max-width: 100%; 
   }
 }
 
 /* ===== HP ===== */
 @media (max-width: 600px) {
-  main {
-    padding: 0 20px;
+  main { 
+    padding: 0 20px; 
   }
 
-  section {
-    padding: 22px 18px;
+  .skills-grid, 
+  .card-grid,
+  .projects-list {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .skill-card, 
+  .card-grid, 
+  .projects-list{
+    width: 100%;
+    margin: 0;
   }
 
-  section.home {
-    padding: 48px 0;
+  .about, 
+  .skills, 
+  .projects, 
+  .contact { 
+    padding: 22px 18px; 
   }
-
+  .home { 
+    padding: 48px 0; 
+  }
   .hero-title {
-    font-size: 34px;
+     font-size: 34px; 
+    }
+  h2 { 
+    font-size: 26px; 
   }
-
-  h2 {
-    font-size: 26px;
-  }
-
-  .skill-grid,
+  .skill-grid, 
   .card-grid {
-    grid-template-columns: 1fr;
+     grid-template-columns: 1fr; 
   }
 }
