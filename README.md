@@ -3,7 +3,7 @@
 - Nama: Selsila Meika Herlan 
 - NIM: 263040029
 - Kelas: A
-- Live: https://github.com/selsilameika-dot/itw2026_project1_263040029
+- Live:https://selsilameika-dot.github.io/itw2026_project1_263040029/
 
 ## Deskripsi
 Website ini merupakan portfolio pribadi satu halaman (single page) yang dibuat sebagai tugas praktik mata kuliah Internet dan Teknologi Web. Website ini dibuat menggunakan HTML5 dan CSS3 sebagai bentuk penerapan dasar pemrograman web yang telah dipelajari.
