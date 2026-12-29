@@ -475,7 +475,7 @@ section:not(.home) h2 {
   background-color: var(--kuning);
 }
 
-.contact-socials a:nth-child(1) {
+.contact-socials a:nth-child(3) {
   background-color: var(--biru);
 }
 
