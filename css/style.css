@@ -454,9 +454,15 @@ section:not(.home) h2 {
   gap: 15px;
   flex-wrap: wrap;
   margin-top: 40px;
+  padding: 0;
 }
 
-.contact-socials a {
+.contact-socials li {
+  list-style: none;
+}
+
+.contact-socials li a {
+  display: inline-block;
   text-decoration: none;
   color: var(--burgundy);
   font-weight: bold;
@@ -467,15 +473,15 @@ section:not(.home) h2 {
   transition: 0.3s ease;
 }
 
-.contact-socials a:nth-child(1) {
+.contact-socials li:nth-child(1) {
   background-color: var(--pink);
 }
 
-.contact-socials a:nth-child(2) {
+.contact-socials li:nth-child(2) {
   background-color: var(--kuning);
 }
 
-.contact-socials a:nth-child(3) {
+.contact-socials li:nth-child(3) {
   background-color: var(--biru);
 }
 
