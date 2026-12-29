@@ -92,6 +92,10 @@ nav a:hover {
   background-color: var(--kuning); 
 }
 
+nav input[type="checkbox"] {
+  display: none;
+}
+
 /* Kotak centang dan tombol hamburger hanya dipakai di layar kecil */
 .menu-toggle .menu-button { display: none; }
 
@@ -129,7 +133,9 @@ section h2 {
   border-bottom: 8px solid var(--pink-tua);
 }
 
-.section-intro .skills  p, .contact  p { margin: 12px 0 28px; }
+.section-intro .skills  p .contact  p { 
+  margin: 12px 0 28px; 
+}
 
 /* Kartu kecil memakai gaya yang sama */
 .about-text p .skill-card .mini-card, .contact-form {
@@ -199,30 +205,58 @@ section h2 {
   color: var(--burgundy); background-color: var(--putih); 
 }
 .home-buttons a:hover { 
-  transform: translate(-2px, -2px); 
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--pink-tua); 
 }
 
-/* Foto Home: horizontal, bingkai bertumpuk */
-.home-photo { 
-  justify-self: center; width: 100%; 
+.home-buttons a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--pink-tua);
 }
-.home-photo img .about-photo img { display: block;
-width: 100%; 
-border-radius: 8px; 
+
+/* Foto Home*/
+.home-photo { 
+  justify-self: center; 
+  width: 100%; 
 }
 .home-photo img {
-border: 4px solid var(--putih); box-shadow: 10px 10px 0 var(--pink-tua), 20px 20px 0 var(--ungu); 
+  display: block;
+  width: 100%;
+  border: 4px solid var(--putih);
+  border-radius: 8px;
+  box-shadow: 10px 10px 0 var(--pink-tua), 20px 20px 0 var(--ungu);
 }
 
 /* Animasi: bagian Home muncul perlahan saat halaman dibuka */
 @keyframes muncul {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0;
+  transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.home-text, .home-photo { animation: muncul 0.8s; 
+.home-text > * {
+  animation: muncul 0.7s ease both;
 }
 
-/* ===== About: foto vertikal di kiri, teks di kanan ===== */
+.home-text > :nth-child(2) { 
+  animation-delay: 0.15s; 
+}
+.home-text > :nth-child(3) { 
+  animation-delay: 0.25s; 
+}
+.home-text > :nth-child(4) { 
+  animation-delay: 0.35s; 
+}
+
+.home-photo {
+  animation: muncul 0.8s ease 0.2s both;
+}
+
+/* ===== About ===== */
 .about-grid {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -231,96 +265,157 @@ border: 4px solid var(--putih); box-shadow: 10px 10px 0 var(--pink-tua), 20px 20
   margin-top: 28px;
 }
 
-.skills h2 {
-  padding: 8px 14px;
-  background-color: #fbfacf;
-  border-left: 6px solid #7a1f3d;
-  border-radius: 6px;
+.about-img img { 
+  display: block;
+  width: 250px;
+  aspect-ratio: 4 / 5;
+  height: 300px 
+  object-fit cover ;
+  object-position: center 20%;
+  border: 2px solid var(--burgundy);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0 var(--pink);
+  margin: 20px auto;
 }
 
-.skills h3 {
-  padding: 8px 14px;
-  background-color: #cfe5fb;
-  border-left: 6px solid #7a1f3d;
-  border-radius: 6px;
+.about-text { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 24px; 
 }
 
-.skills h3 + p {
-  padding: 4px 14px 0;
+.about-text p { 
+  margin: 0; 
+  padding: 24px; 
+  box-shadow: 8px 8px 0 var(--pink); 
 }
 
-.projects ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  list-style: none;
+.about-text p:nth-child(2) { 
+  box-shadow: 8px 8px 0 var(--ungu); 
 }
 
-.projects li {
-  padding: 20px;
+/* ===== Skills ===== */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); 
+gap: 24px; 
+}
+
+.skills-card { 
+  padding: 24px; 
+  box-shadow: 6px 6px 0 var(--biru); 
+}
+.skills-card:nth-child(1) { border-top: 22px solid var(--biru); 
+}
+.skills-card:nth-child(2) { border-top: 22px solid var(--kuning); 
+}
+.skills-card:nth-child(3) { border-top: 22px solid var(--ungu); 
+}
+.skills-card p { margin: 0; font-size: 15px; 
+}
+
+/* ===== Projects ===== */
+.card-grid { 
+  display: grid; grid-template-columns: repeat(3, 1fr); 
+  gap: 24px; list-style: none; 
+}
+
+.mini-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.mini-card:nth-child(2) { box-shadow: 8px 8px 0 var(--ungu); 
+}
+.mini-card:nth-child(3) { box-shadow: 8px 8px 0 var(--biru); 
+}
+.mini-card p { font-size: 15px; 
+}
+
+/* Paragraf terakhir (tombol) selalu di dasar kartu */
+.mini-card p:last-child { margin: auto 0 0; padding-top: 8px; }
+
+.badge-pill {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  background-color: var(--kuning);
+  border-radius: 999px;
+}
+
+.mini-card a {
+  display: inline-block;
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--putih);
+  text-decoration: none;
+  background-color: var(--burgundy);
+  border-radius: 999px;
+}
+
+/* ===== Contact ===== */
+.contact {
+  min-height: 85vh;
+  text-align: center;
+}
+
+.contact-form {
+  max-width: 560px;
+  margin: 0 auto 40px;
+  padding: 24px;
+  text-align: left;
+  box-shadow: 8px 8px 0 var(--ungu);
+}
+
+.contact-form h3 {
+  margin-bottom: 12px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: var(--burgundy);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--teks);
+  background-color: #fffafc;
+  border: 2px solid var(--ungu);
   border-radius: 14px;
 }
 
-.projects li img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 10px;
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 3px var(--pink);
 }
 
-.projects li a:hover {
-  background-color: #5e1730;
-}
-
-.projects li a {
-  display: inline-block;
-  padding: 6px 16px;
-  background-color: #7a1f3d;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  border-radius: 20px;
-}
-
-.projects li a:hover {
-  background-color: #5e1730;
-}
-
-.contact {
-  min-height: 100vh;
-}
-
-.contact ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  list-style: none;
-}
-
-.contact a {
-  display: block;
-  width: 110px;
-  padding: 18px 8px 14px;
-  text-align: center;
-  text-decoration: none;
+.contact-form button {
+  padding: 10px 32px;
+  font: inherit;
   font-weight: bold;
-  color: #7a1f3d;
-  border-radius: 26px;
+  color: var(--putih);
+  background-color: var(--burgundy);
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--pink-tua);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.contact a:hover {
-  background-color: #7a1f3d;
-  color: #ffffff;
+.contact-form button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--pink-tua);
 }
-
-.contact ul li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-
 
 footer {
   padding: 20px;
@@ -378,3 +473,185 @@ footer p {
   footer a:hover {
   text-decoration: underline;
   }
+
+/* ===== Layar lebar: header dan footer dipusatkan ===== */
+@media (min-width: 1032px) {
+  header,
+  footer {
+    width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ===== Tablet: kartu jadi 2 kolom ===== */
+@media (max-width: 900px) {
+  section.home {
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .skill-grid,
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Tablet kecil dan HP: menu hamburger, tata letak 1 kolom ===== */
+@media (max-width: 768px) {
+  header {
+    padding: 6px 8px 6px 20px;
+  }
+
+  header h1 {
+    font-size: 19px;
+  }
+
+  /* Tombol tiga garis (dibuat dari span dan dua pseudo-element) */
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .menu-button span,
+  .menu-button span::before,
+  .menu-button span::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: var(--burgundy);
+    border-radius: 2px;
+    transition: transform 0.3s, background-color 0.3s, top 0.3s;
+  }
+
+  .menu-button span {
+    position: relative;
+  }
+
+  .menu-button span::before,
+  .menu-button span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-button span::before {
+    top: -8px;
+  }
+
+  .menu-button span::after {
+    top: 8px;
+  }
+
+  /* Saat menu terbuka (kotak centang aktif), tiga garis berubah menjadi X */
+  .menu-toggle:checked + .menu-button span {
+    background-color: transparent;
+  }
+
+  .menu-toggle:checked + .menu-button span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle:checked + .menu-button span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Daftar menu tersembunyi, lalu turun dari bawah header saat kotak centang aktif */
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 0;
+    margin-top: 12px;
+    overflow: hidden;
+    visibility: hidden;
+    background-color: var(--putih);
+    border-radius: 24px;
+    transition: max-height 0.35s, visibility 0s linear 0.35s;
+  }
+
+  .menu-toggle:checked ~ nav {
+    max-height: 360px;
+    visibility: visible;
+    border: 2px solid var(--burgundy);
+    box-shadow: 6px 6px 0 var(--pink);
+    transition: max-height 0.35s, visibility 0s;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 12px 12px;
+  }
+
+  nav a {
+    padding: 12px 16px;
+  }
+
+  /* Home menjadi satu kolom: foto di atas */
+  section.home {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .home-photo {
+    order: -1;
+    max-width: 480px;
+    padding-right: 20px;
+  }
+
+  .home-text {
+    text-align: center;
+  }
+
+  .home-text .home-buttons {
+    justify-content: center;
+  }
+
+  .about-grid {
+    grid-template-columns: 100%;
+  }
+
+  .about-photo {
+    width: 300px;
+    max-width: 100%;
+  }
+}
+
+/* ===== HP ===== */
+@media (max-width: 600px) {
+  main {
+    padding: 0 20px;
+  }
+
+  section {
+    padding: 22px 18px;
+  }
+
+  section.home {
+    padding: 48px 0;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .skill-grid,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
